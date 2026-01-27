@@ -1,0 +1,45 @@
+From d615fc658cf3210c7e3d8630a7c605e5edf7d640 Mon Sep 17 00:00:00 2001
+From: lgraho <84180388+lgraho@users.noreply.github.com>
+Date: Fri, 23 Jan 2026 17:16:39 +0100
+Subject: [PATCH] makefile
+
+---
+ Makefile       | 5 +----
+ scull/Makefile | 7 +++++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 7b08c49..7d1bf95 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,8 +1,5 @@
+ 
+-SUBDIRS =  misc-progs misc-modules \
+-           skull scull scullc scullp lddbus sculld scullv shortprint simple tty \
+-	   pci usb\
+-	   sbull snull short
++SUBDIRS = scull
+ 
+ all: subdirs
+ 
+diff --git a/scull/Makefile b/scull/Makefile
+index 3f6c8d0..2c1bc30 100644
+--- a/scull/Makefile
++++ b/scull/Makefile
+@@ -23,11 +23,14 @@ obj-m	:= scull.o
+ 
+ else
+ 
+-KERNELDIR ?= /lib/modules/$(shell uname -r)/build
++KERNEL_SRC ?= /lib/modules/$(shell uname -r)/build
+ PWD       := $(shell pwd)
+ 
+ modules:
+-	$(MAKE) -C $(KERNELDIR) M=$(PWD) modules
++	$(MAKE) -C $(KERNEL_SRC) M=$(PWD) modules 
++
++modules_install:
++	$(MAKE) -C $(KERNEL_SRC) M=$(SRC) modules_install
+ 
+ endif
+ 
